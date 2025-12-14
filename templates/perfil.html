@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Perfil de Usuario</h1>
+
+  <div class="perfil-container">
+    <div class="perfil-foto">
+      <img src="{{ datos.foto }}" alt="Foto del usuario">
+    </div>
+
+    <div class="perfil-datos">
+      <p><strong>Nombre completo:</strong> {{ datos.nombre }}</p>
+      <p><strong>Edad:</strong> {{ datos.edad }} años</p>
+      <p><strong>Tipo de sangre:</strong> {{ datos.tipo_sangre }}</p>
+      <p><strong>Estatura:</strong> {{ datos.estatura }}</p>
+      <p><strong>Peso:</strong> {{ datos.peso }}</p>
+      <p><strong>Localidad:</strong> {{ datos.localidad }}</p>
+      <p><strong>Cuerpo de seguridad:</strong> {{ datos.cuerpo }}</p>
+      <p><strong>Grado:</strong> {{ datos.grado }}</p>
+      <p><strong>Puntos acumulados:</strong> {{ datos.puntos }}</p>
+    </div>
+  </div>
+
+  <!-- Sección de proezas -->
+  <section class="perfil-extra">
+    <h2>Proezas</h2>
+    {% if datos.proezas and datos.proezas|length > 0 %}
+      <ul>
+        {% for p in datos.proezas %}
+          <li>{{ p }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p>Este usuario aún no tiene proezas registradas.</p>
+    {% endif %}
+  </section>
+
+  <!-- Sección de reconocimientos -->
+  <section class="perfil-extra">
+    <h2>Reconocimientos</h2>
+    {% if datos.reconocimientos and datos.reconocimientos|length > 0 %}
+      <div class="reconocimientos">
+        {% for r in datos.reconocimientos %}
+          <img src="{{ r }}" alt="Reconocimiento" class="recon-img">
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>Este usuario aún no tiene reconocimientos.</p>
+    {% endif %}
+  </section>
+{% endblock %}

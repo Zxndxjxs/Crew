@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Reconocimientos de la Crew</h1>
+
+  {% if feed %}
+    <ul>
+      {% for item in feed %}
+        <li>
+          <strong>{{ item.nombre }}</strong> obtuvo 
+          {% if item.tipo == "proeza" %}
+            la proeza: {{ item.detalle }}
+          {% else %}
+            un reconocimiento <img src="{{ item.detalle }}" alt="Reconocimiento" class="recon-img">
+          {% endif %}
+          <small>({{ item.fecha.strftime("%d/%m/%Y %H:%M") }})</small>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No hay reconocimientos registrados aún.</p>
+  {% endif %}
+{% endblock %}

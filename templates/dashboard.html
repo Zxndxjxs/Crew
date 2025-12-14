@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Dashboard - Administración</h1>
+
+  <!-- Tabla de usuarios -->
+  <section>
+    <h2>Usuarios registrados</h2>
+    <table class="tabla-usuarios">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Cuerpo de seguridad</th>
+          <th>Grado</th>
+          <th>Puntos</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for id, u in usuarios.items() %}
+          <tr>
+            <td>{{ id }}</td>
+            <td>{{ u.nombre }}</td>
+            <td>{{ u.cuerpo }}</td>
+            <td>{{ calcular_grado(u.cuerpo, u.puntos) }}</td>
+            <td>{{ u.puntos }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Formulario para subir puntos -->
+  <section>
+    <h2>Subir Puntos</h2>
+    <form method="POST" action="/subir_puntos">
+      <label for="usuario">Selecciona usuario:</label>
+      <select name="usuario" required>
+        {% for id, u in usuarios.items() %}
+          <option value="{{ id }}">{{ u.nombre }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="puntos">Cantidad de puntos:</label>
+      <input type="number" name="puntos" min="1" required>
+
+      <button type="submit">Subir puntos</button>
+    </form>
+  </section>
+
+  <!-- Formulario para agregar proeza -->
+  <section>
+    <h2>Agregar Proeza</h2>
+    <form method="POST" action="/agregar_proeza">
+      <label for="usuario">Selecciona usuario:</label>
+      <select name="usuario" required>
+        {% for id, u in usuarios.items() %}
+          <option value="{{ id }}">{{ u.nombre }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="proeza">Descripción de la proeza:</label>
+      <input type="text" name="proeza" placeholder="Ejemplo: Lideró misión nocturna" required>
+
+      <button type="submit">Agregar proeza</button>
+    </form>
+  </section>
+
+  <!-- Formulario para subir reconocimiento (imagen) -->
+  <section>
+    <h2>Agregar Reconocimiento</h2>
+    <form method="POST" action="/agregar_reconocimiento" enctype="multipart/form-data">
+      <label for="usuario">Selecciona usuario:</label>
+      <select name="usuario" required>
+        {% for id, u in usuarios.items() %}
+          <option value="{{ id }}">{{ u.nombre }}</option>
+        {% endfor %}
+      </select>
+
+      <label for="imagen">Subir imagen:</label>
+      <input type="file" name="imagen" accept="image/*" required>
+
+      <button type="submit">Subir reconocimiento</button>
+    </form>
+  </section>
+
+  <!-- Formulario para agregar noticia global -->
+  <section>
+    <h2>Agregar Noticia</h2>
+    <form method="POST" action="/agregar_noticia">
+      <label for="titulo">Título:</label>
+      <input type="text" name="titulo" placeholder="Ejemplo: Operativo exitoso en Rodeo" required>
+
+      <label for="contenido">Contenido:</label>
+      <textarea name="contenido" rows="4" placeholder="Detalles de la noticia..." required></textarea>
+
+      <button type="submit">Publicar noticia</button>
+    </form>
+  </section>
+
+  <!-- Vista rápida del feed de reconocimientos globales -->
+  <section>
+    <h2>Últimos Reconocimientos de la Crew</h2>
+    <ul>
+      {% for item in feed|default([]) %}
+        <li>
+          <strong>{{ item.nombre }}</strong> obtuvo
+          {% if item.tipo == "proeza" %}
+            la proeza: {{ item.detalle }}
+          {% else %}
+            un reconocimiento <img src="{{ item.detalle }}" alt="Reconocimiento" class="recon-img">
+          {% endif %}
+          ({{ item.fecha.strftime("%d/%m/%Y %H:%M") }})
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

@@ -1,0 +1,213 @@
+/* Estilos generales */
+body {
+  font-family: Arial, sans-serif;
+  background-color: #F0F0F0;
+  color: #0A1F44;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar {
+  background-color: #0A1F44;
+  padding: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.navbar a {
+  color: white;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.navbar a:hover {
+  text-decoration: underline;
+}
+
+.logout-link {
+  color: #ff4d4d;
+}
+
+.footer {
+  background-color: #0A1F44;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  margin-top: 20px;
+}
+
+/* Formularios */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 300px;
+  margin: 20px auto;
+}
+
+input, select, button {
+  padding: 10px;
+  font-size: 14px;
+}
+
+input, select {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+button {
+  background-color: #0A1F44;
+  color: white;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #001f3f;
+}
+
+h2, h1 {
+  color: #0A1F44;
+  text-align: center;
+}
+
+/* Perfil de usuario */
+.perfil-container {
+  display: flex;
+  align-items: flex-start;
+  background-color: white;
+  padding: 20px;
+  margin: 20px auto;
+  width: 80%;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.perfil-foto {
+  flex: 1;
+  text-align: center;
+}
+
+.perfil-foto img {
+  max-width: 200px;
+  border-radius: 8px;
+  border: 2px solid #0A1F44;
+}
+
+.perfil-datos {
+  flex: 2;
+  padding-left: 20px;
+}
+
+.perfil-datos p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+/* Secciones extra del perfil (Proezas y Reconocimientos) */
+.perfil-extra {
+  background-color: white;
+  margin: 20px auto;
+  padding: 20px;
+  width: 80%;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  text-align: center;
+}
+
+.perfil-extra h2 {
+  color: #0A1F44;
+  margin-bottom: 15px;
+}
+
+.perfil-extra ul {
+  list-style: none;
+  padding: 0;
+}
+
+.perfil-extra li {
+  margin: 8px 0;
+  font-size: 16px;
+  color: #333;
+}
+
+/* Galería de reconocimientos */
+.reconocimientos {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.recon-img {
+  max-width: 120px;
+  border-radius: 8px;
+  border: 2px solid #0A1F44;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Tabla de usuarios en el Dashboard */
+.tabla-usuarios {
+  width: 90%;
+  margin: 20px auto;
+  border-collapse: collapse;
+  background-color: white;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tabla-usuarios th, .tabla-usuarios td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.tabla-usuarios th {
+  background-color: #0A1F44;
+  color: white;
+}
+
+.tabla-usuarios tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+/* Badge de notificaciones en navbar */
+.badge {
+  background-color: red;
+  color: white;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 12px;
+  margin-left: 4px;
+}
+
+/* Listas de noticias y reconocimientos */
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+ul li {
+  background-color: white;
+  margin: 10px auto;
+  padding: 15px;
+  width: 80%;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  font-size: 16px;
+  color: #0A1F44;
+}
+
+ul li h3 {
+  margin: 0 0 8px 0;
+  color: #0A1F44;
+}
+
+ul li small {
+  color: #666;
+  font-size: 12px;
+}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Noticias de la Crew</h1>
+
+  {% if noticias %}
+    <ul>
+      {% for n in noticias|reverse %}
+        <li>
+          <h3>{{ n.titulo }}</h3>
+          <p>{{ n.contenido }}</p>
+          <small>Publicado el {{ n.fecha.strftime("%d/%m/%Y %H:%M") }}</small>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>No hay noticias publicadas aún.</p>
+  {% endif %}
+{% endblock %}
